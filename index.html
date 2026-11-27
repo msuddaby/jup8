@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jove-8 Synthesizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Michroma&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="synth">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">JOVE-8</div>
+        <div class="tag">8-voice polyphonic synthesizer</div>
+      </div>
+
+      <div class="display">
+        <canvas id="scope" aria-label="Oscilloscope"></canvas>
+        <div class="lcd">
+          <div id="lcdPatch">--</div>
+          <div id="lcdMsg">CLICK OR PRESS A KEY TO START</div>
+        </div>
+      </div>
+
+      <div class="patches">
+        <div class="plabel">Patch</div>
+        <div class="pbtns" id="patchBtns"></div>
+        <div class="pacts">
+          <button type="button" class="act" id="writeBtn" title="Save the panel into the selected patch">Write</button>
+          <button type="button" class="act" id="factoryBtn" title="Load the factory version of the selected patch (Write to keep it)">Factory</button>
+          <button type="button" class="act" id="panicBtn" title="Silence every voice">Panic</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <main class="panel" id="panel"></main>
+
+    <section class="keybed">
+      <div class="wheels" id="wheels"></div>
+      <div class="kbd-wrap">
+        <div class="kbd" id="kbd"></div>
+      </div>
+    </section>
+
+    <footer class="help">
+      <span><b>Play:</b> A S D F G H J K L ; for white keys, W E T Y U O P for black keys</span>
+      <span><b>Octave:</b> Z / X</span>
+      <span><b>Faders:</b> drag, scroll or arrow keys · Shift for fine · double-click to reset</span>
+      <span><b>MIDI:</b> any connected controller (Chrome / Edge)</span>
+    </footer>
+  </div>
+  <script src="synth.js"></script>
+</body>
+</html>
